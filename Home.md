@@ -1,15 +1,18 @@
 # AdGuradHome For Magisk Wiki
-本模块默认配置专为中国用户打造，所以本文仅提供中文版
+本模块默认配置专为中国用户打造，所以本文仅提供中文版  
+This module is designed for Chinese users by default, so this document is only available in Chinese  
 ## 基础教程
 ### 1. 安装
 本模块仅适用于已经 root 的安卓设备，支持 Magisk/KernelSU/Apatch 等 root 方案  
 在 Release 页面下载 zip 文件，暂时提供了 arm64 和 armv7 两个版本，一般推荐使用 arm64 版  
+使用前需在设置里关闭 `私人/专用dns`，否则模块无法生效    
 在 Magisk/KernelSU/Apatch 等软件中安装模块，安装时会询问是否禁用 iptables 规则，这里无特殊需求选否即可
 ### 2. 配置
 对一般用户来说，安装完后重启无需配置即可实现广告屏蔽  
 默认 AdGuradHome 后台地址为 `http://127.0.0.1:3000` ，可通过浏览器直接访问，默认账号密码都是 `root`  
 在 AdGuradHome 后台可以查看DNS查询统计信息、修改各种DNS配置、查看日志等功能  
-当然这里也可以使用 [AdGuard Home Manager](https://github.com/JGeek00/adguard-home-manager) 进行后台管理，UI更讨人喜欢
+当然这里也可以使用 [AdGuard Home Manager](https://github.com/JGeek00/adguard-home-manager) 进行后台管理，UI更讨人喜欢  
+在更新模块时，用户可使用音量键自行选择是否保留原来的配置文件，即使你选择不保留，也会自动备份原来的配置文件到 `/data/adb/agh/backup` 目录下
 
 ## 进阶教程
 ### 3. 模块开关
@@ -27,4 +30,14 @@
 而要使用代理模块，请将模块的 iptables 转发规则禁用，在前面的模块开关一节有提到  
 禁用后模块仅运行 AdGuradHome 本身，它实质上是在本地搭建了一个 DNS 服务器，所以我们将代理模块配置中的上游 DNS 服务器改为 `127.0.0.1:5591` 即可让代理软件的所有 DNS 查询都经过 AdGuradHome 进行广告屏蔽 
 
-> 本模块是 [秋风广告规则](https://github.com/TG-Twilight/AWAvenue-Ads-Rule) 官方模块，秋风规则是轻量、精准、高效的广告规则，也请有能力的朋友多多贡献
+# FAQ
+> Q: 为什么模块无法屏蔽全部广告?
+
+> A: 模块通过转发 53 端口的 DNS 请求来实现广告屏蔽，因此无法屏蔽通过 HTTPS 传输的广告，以及与正常内容同域名的广告，如 知乎，Youtube 等，好在大部分广告还是优先使用 53 端口的 DNS 请求。
+
+> Q: 为什么不接入 KernelSU 的 WebUI?
+
+> A: 由于 KernelSU 的 WebUI 在无法显示确认弹窗，导致 AdGuardHome 管理端一些功能无法使用，因此暂时不接入
+
+### 结尾的话
+> 恭喜你阅读完了本 Wiki，如果有什么好的建议，可加入Telegram群来讨论，另外本模块是 [秋风广告规则](https://github.com/TG-Twilight/AWAvenue-Ads-Rule) 官方模块，秋风规则是轻量、精准、高效的广告规则，也请有能力的朋友多多贡献

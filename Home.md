@@ -1,1 +1,30 @@
-Welcome to the AdGuardHomeForMagisk wiki!
+# AdGuradHome For Magisk Wiki
+本模块默认配置专为中国用户打造，所以本文仅提供中文版
+## 基础教程
+### 1. 安装
+本模块仅适用于已经 root 的安卓设备，支持 Magisk/KernelSU/Apatch 等 root 方案  
+在 Release 页面下载 zip 文件，暂时提供了 arm64 和 armv7 两个版本，一般推荐使用 arm64 版  
+在 Magisk/KernelSU/Apatch 等软件中安装模块，安装时会询问是否禁用 iptables 规则，这里无特殊需求选否即可
+### 2. 配置
+对一般用户来说，安装完后重启无需配置即可实现广告屏蔽  
+默认 AdGuradHome 后台地址为 `http://127.0.0.1:3000` ，可通过浏览器直接访问，默认账号密码都是 `root`  
+在 AdGuradHome 后台可以查看DNS查询统计信息、修改各种DNS配置、查看日志等功能  
+当然这里也可以使用 [AdGuard Home Manager](https://github.com/JGeek00/adguard-home-manager) 进行后台管理，UI更讨人喜欢
+
+## 进阶教程
+### 3. 模块开关
+本模块默认开机自启，如果需要关闭 AdGuradHome 可以在 Magisk/KernelSU/Apatch 等软件中禁用模块，这个禁用和启用是实时的，也就是说你可以方便地启动和停止模块  
+模块的状态信息会实时显示在模块的描述中，但在各个模块管理器中需要切换页面刷新才能看到最新状态  
+当然如果你想用脚本来启动停止也很简单，只需要模拟禁用模块的行为即可，比如 `touch /data/adb/modules/AdGuradHome/disable` 即可禁用模块，而启用模块则是 `rm /data/adb/modules/AdGuradHome/disable`
+此外，你还可以使用 `touch /data/adb/modules/AdGuradHome/disable_iptable` 来禁用模块的 iptables 转发规则，实际上
+### 4. 与代理软件共存
+代理软件分两种：代理app (如 [NekoBox](https://github.com/MatsuriDayo/NekoBoxForAndroid),[FlClash](https://github.com/chen08209/FlClash)) 和 代理模块 (如 [box for magisk](https://github.com/taamarin/box_for_magisk))  
+
+理论上本模块可以与任意代理app兼容，模块会劫持本机所有53端口出口流量，也就是常规DNS查询，只要代理app的DNS配置是普通DNS，就会被重定向到 AdGuradHome  
+所以你可以将代理app的DNS设为 DoH/DoT 类型的来规避重定向，甚至你可以直接将 DNS 改为 `127.0.0.1:5591` 这是模块默认 DNS 地址  
+代理app的 `分应用代理` (在 FlClash 里面叫做 `访问控制` )很有用，你可以将国内的app选择绕过模式来避免不必要的流量经过代理软件，此时这些绕过的应用也能正常屏蔽广告  
+
+而要使用代理模块，请将模块的 iptables 转发规则禁用，在前面的模块开关一节有提到  
+禁用后模块仅运行 AdGuradHome 本身，它实质上是在本地搭建了一个 DNS 服务器，所以我们将代理模块配置中的上游 DNS 服务器改为 `127.0.0.1:5591` 即可让代理软件的所有 DNS 查询都经过 AdGuradHome 进行广告屏蔽 
+
+> 本模块是 [秋风广告规则](https://github.com/TG-Twilight/AWAvenue-Ads-Rule) 官方模块，秋风规则是轻量、精准、高效的广告规则，也请有能力的朋友多多贡献

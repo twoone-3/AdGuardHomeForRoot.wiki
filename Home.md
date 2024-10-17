@@ -8,7 +8,7 @@ This module is designed for Chinese users by default, so this document is only a
 使用前需在设置里关闭 `私人/专用dns`，否则模块无法生效    
 在 Magisk/KernelSU/Apatch 等软件中安装模块，安装时会询问是否禁用 iptables 规则，这里无特殊需求选否即可
 ### 2. 配置
-对一般用户来说，安装完后重启无需配置即可实现广告屏蔽  
+对一般用户来说，如果你不懂什么是`iptables`安装时的选项直接选否，重启后无需配置即可实现广告屏蔽  
 默认 AdGuradHome 后台地址为 `http://127.0.0.1:3000` ，可通过浏览器直接访问，默认账号密码都是 `root`  
 在 AdGuradHome 后台可以查看DNS查询统计信息、修改各种DNS配置、查看日志等功能  
 当然这里也可以使用 [AdGuard Home Manager](https://github.com/JGeek00/adguard-home-manager) 进行后台管理，UI更讨人喜欢  

@@ -1,33 +1,32 @@
 # AdGuradHome For Magisk Wiki
 
-本模块默认配置专为中国用户打造，所以本文仅提供中文版  
-This module is designed for Chinese users by default, so this document is only available in Chinese  
-
 ## 简易教程
 
 点击 [Release](https://github.com/twoone-3/AdGuardHomeForMagisk/releases/latest/download/AdGuardHomeForMagisk_arm64.zip) 下载模块  
-在 Magisk/KernelSU/Apatch 等软件中安装模块，安装过程中弹出的选项选择否即可，重启后无需配置即可实现广告屏蔽
+在 root 管理器中安装模块，重启后无需配置即可实现广告屏蔽
 
 ## 详细教程
 
 ### 1. 安装
 
 本模块仅适用于已经 root 的安卓设备，支持 Magisk/KernelSU/Apatch 等 root 方案  
-在 Release 页面下载 zip 文件，暂时提供了 arm64 和 armv7 两个版本，一般推荐使用 arm64 版  
-使用前需在设置里关闭 `私人/专用dns`，否则模块无法生效  
-在 Magisk/KernelSU/Apatch 等软件中安装模块，安装时会询问是否禁用 iptables 规则，这里无特殊需求选否即可
-对一般用户来说，如果你不懂什么是`iptables`安装时的选项直接选否，重启后无需配置即可实现广告屏蔽  
+在 Release 页面下载 zip 文件，提供了 arm64 和 armv7 两个版本，一般推荐使用 arm64 版  
+在 root 管理器中安装模块，使用前需在设置里关闭 `私人/专用dns`  
 
 ### 2. 配置
 
-默认 AdGuradHome 后台地址为 `http://127.0.0.1:3000` ，可通过浏览器直接访问，默认账号密码都是 `root`  
+AdGuradHome 后台地址为 `http://127.0.0.1:3000`，可以在 root 管理器中通过`打开`按钮打开 AdGuradHome，也可通过浏览器直接访问，默认账号密码都是 `root`  
 在 AdGuradHome 后台可以查看DNS查询统计信息、修改各种DNS配置、查看日志等功能  
-如果你看腻了纯粹的网页端，也可以使用 [AdGuard Home Manager](https://github.com/JGeek00/adguard-home-manager) 进行后台管理，UI更讨人喜欢  
+如果你看腻了原来的网页端，也可以使用 [AdGuard Home Manager](https://github.com/JGeek00/adguard-home-manager) 进行后台管理，UI更讨喜  
+
+模块的目录有两个，`/data/adb/agh` 含有 AdGuradHome 二进制文件、工具脚本和配置文件，`/data/adb/modules/AdGuradHome` 里面有一些数据文件和启动脚本  
+
+模块的配置文件有两个，`/data/adb/agh/bin/AdGuardHome.yaml` 是 AdGuradHome 的配置文件，`/data/adb/agh/script/config.sh` 是模块的配置文件，其中包含了模块的一些设置，如 DNS 地址、模块开关等  
 在更新模块时，用户可使用音量键自行选择是否保留原来的配置文件，即使你选择不保留，也会自动备份原来的配置文件到 `/data/adb/agh/backup` 目录下
 
 ### 3. 模块开关
 
-本模块默认开机自启，如果需要关闭 AdGuradHome 可以在 Magisk/KernelSU/Apatch 等软件中禁用模块，这个禁用和启用是实时的，也就是说你可以方便地启动和停止模块  
+本模块默认开机自启，如果需要关闭 AdGuradHome 可以在 root 管理器中禁用模块，这个禁用和启用是实时的，也就是说你可以方便地启动和停止模块  
 模块的状态信息会实时显示在模块的描述中，但在各个模块管理器中需要切换页面刷新才能看到最新状态  
 当然如果你想用脚本来启动停止也很简单，只需要模拟禁用模块的行为即可，比如 `touch /data/adb/modules/AdGuradHome/disable` 即可禁用模块，而启用模块则是 `rm /data/adb/modules/AdGuradHome/disable`
 此外，你还可以使用 `touch /data/adb/modules/AdGuradHome/disable_iptable` 来禁用模块的 iptables DNS 请求 转发规则  
@@ -42,7 +41,7 @@ This module is designed for Chinese users by default, so this document is only a
 代理app的 `分应用代理` (在 FlClash 里面叫做 `访问控制` )很有用，你可以将国内的app选择绕过模式来避免不必要的流量经过代理软件，此时这些绕过的应用也能正常屏蔽广告  
 
 而要使用代理模块，请将模块的 iptables 转发规则禁用，在前面的模块开关一节有提到  
-禁用后模块仅运行 AdGuradHome 本身，它实质上是在本地搭建了一个 DNS 服务器，所以我们将代理模块配置中的上游 DNS 服务器改为 `127.0.0.1:5591` 即可让代理软件的所有 DNS 查询都经过 AdGuradHome 进行广告屏蔽 
+禁用后模块仅运行 AdGuradHome 本身，它实质上是在本地搭建了一个 DNS 服务器，所以我们将代理模块配置中的上游 DNS 服务器改为 `127.0.0.1:5591` 即可让代理软件的所有 DNS 查询都经过 AdGuradHome 进行广告屏蔽
 以下给出了Mihomo的配置示例：
 
 ```yaml
@@ -82,8 +81,7 @@ dns:
 
 > Q: 为什么模块无法屏蔽全部广告?
 > A: 模块通过转发 53 端口的 DNS 请求来实现广告屏蔽，因此无法屏蔽通过 HTTPS 传输的广告，以及与正常内容同域名的广告，如 知乎，Youtube 等，好在大部分广告还是优先使用 53 端口的 DNS 请求。
-> Q: 为什么不接入 KernelSU 的 WebUI?
-> A: 由于 KernelSU 的 WebUI 在无法显示确认弹窗，导致 AdGuardHome 管理端一些功能无法使用，因此暂时不接入
+
 
 ## 结尾的话
 

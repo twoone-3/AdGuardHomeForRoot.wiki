@@ -24,65 +24,58 @@ AdGuradHome 后台地址为 `http://127.0.0.1:3000`，可以在 root 管理器�
 模块的配置文件有两个，`/data/adb/agh/bin/AdGuardHome.yaml` 是 AdGuradHome 的配置文件，`/data/adb/agh/script/config.sh` 是模块的配置文件，具体见文件内注释  
 在更新模块时，用户自行选择是否保留原来的配置文件，即使你选择不保留，也会自动备份原来的配置文件到 `/data/adb/agh/backup` 目录下  
 
-### 3. 模块开关
+### 3. 模块控制
 
-本模块默认开机自启，如果需要关闭 AdGuradHome 可以在 root 管理器中禁用模块，这个禁用和启用是实时的，也就是说你可以方便地启动和停止模块  
-模块的状态信息会实时显示在模块的描述中，但在各个模块管理器中需要切换页面刷新才能看到最新状态  
-当然如果你想用脚本来启动停止也很简单，只需要模拟禁用模块的行为即可，比如 `touch /data/adb/modules/AdGuradHome/disable` 即可禁用模块，而启用模块则是 `rm /data/adb/modules/AdGuradHome/disable`
-此外，你还可以使用 `touch /data/adb/modules/AdGuradHome/disable_iptable` 来禁用模块的 iptables DNS 请求 转发规则  
-实际上模块主要分为两部分，一部分是 AdGuradHome 本身，它实质上是在本地搭建了一个 DNS 服务器，另一部分是 iptables 转发规则，它负责将本机所有53端口出口流量重定向到 AdGuradHome，你可以根据自己的需要进行配置调整
+模块的状态会实时显示在`module.prop`文件中，在root管理器中可以看到模块的状态信息（如果没刷新请手动刷新）  
+模块实时监测`/data/adb/modules/AdGuradHome`目录下的`disable`文件，如果存在则禁用模块，不存在则启用模块  
+模块还会监测`/data/adb/modules/AdGuradHome`目录下的`disable_iptable`文件，如果存在则禁用模块的 iptables DNS 请求 转发规则，不存在则启用  
+
+如果你想用其他方法来启停，你可以在文件管理器中手动创建和删除文件，也可以使用shell命令
+
+```shell
+touch /data/adb/modules/AdGuradHome/disable
+```
+
+```shell
+rm /data/adb/modules/AdGuradHome/disable
+```
+
+disable_iptable 同理
+
+实际上本模块可以分为两部分，一部分是 AdGuradHome 本身，它在本地搭建了一个可自定义拦截功能的 DNS 服务器，另一部分是 iptables 转发规则，它负责将本机所有53端口出口流量重定向到 AdGuradHome
 
 ### 4. 与代理软件共存
 
-代理软件分两种：代理app (如 [NekoBox](https://github.com/MatsuriDayo/NekoBoxForAndroid),[FlClash](https://github.com/chen08209/FlClash)) 和 代理模块 (如 [box for magisk](https://github.com/taamarin/box_for_magisk))  
+代理软件分两种：代理 app (如 [NekoBox](https://github.com/MatsuriDayo/NekoBoxForAndroid),[FlClash](https://github.com/chen08209/FlClash)) 和 代理模块 (如 [box for magisk](https://github.com/taamarin/box_for_magisk))  
 
-理论上本模块可以与任意代理app兼容，模块会劫持本机所有53端口出口流量，也就是常规DNS查询，只要代理app的DNS配置是普通DNS，就会被重定向到 AdGuradHome  
-所以你可以将代理app的DNS设为 DoH/DoT 类型的来规避重定向，甚至你可以直接将 DNS 改为 `127.0.0.1:5591` 这是模块默认 DNS 地址  
-代理app的 `分应用代理` (在 FlClash 里面叫做 `访问控制` )很有用，你可以将国内的app选择绕过模式来避免不必要的流量经过代理软件，此时这些绕过的应用也能正常屏蔽广告  
+理论上本模块可以与任意代理app兼容，唯一需要注意的点是如果你启用了模块的iptables转发规则，最好在代理app把 `ipv6` 关闭  
 
-而要使用代理模块，请将模块的 iptables 转发规则禁用，在前面的模块开关一节有提到  
-禁用后模块仅运行 AdGuradHome 本身，它实质上是在本地搭建了一个 DNS 服务器，所以我们将代理模块配置中的上游 DNS 服务器改为 `127.0.0.1:5591` 即可让代理软件的所有 DNS 查询都经过 AdGuradHome 进行广告屏蔽
-以下给出了Mihomo的配置示例：
+代理app的 `分应用代理` 很有用，你可以将国内的app选择绕过模式来避免不必要的流量经过代理软件，此时这些绕过的应用也能正常屏蔽广告  
+
+而要使用代理模块，建议将模块的 iptables 转发规则禁用，如果你不禁用也能正常使用，那就不需要下一步了  
+
+禁用后模块仅运行 AdGuradHome 本身，接着我们将代理模块配置中的上游 DNS 服务器改为 `127.0.0.1:5591` 即可让代理软件的所有 DNS 查询都经过 AdGuradHome 进行广告屏蔽
+以下给出了 Mihomo 的配置示例：
 
 ```yaml
 dns:
   enable: true
-  # 可选值 true/false
-  # 是否解析 IPV6, 如为 false, 则回应 AAAA 的空解析
   ipv6: true
 
-  # 默认 dns, 用于解析 DNS 服务器 的域名
-  # 必须为 ip, 可为加密 dns
   default-nameserver:
     - 127.0.0.1:5591
 
-  # dns 服务监听
   listen: 0.0.0.0:1053
   use-hosts: true
-
-  # 可选值 fake-ip / redir-host
-  # Clash 的 dns 处理模式
   enhanced-mode: fake-ip
-
-  # 格式为 ip/掩码
-  # fakeip 下的 IP 段设置，tun 网卡的默认 ip 也使用此值
   fake-ip-range: 198.18.0.1/16
-
-  # fakeip 过滤，以下地址不会下发 fakeip 映射用于连接
   fake-ip-filter:
     - '*.lan'
 
-  # 默认的域名解析服务器，如不配置 fallback/proxy-server-nameserver , 则所有域名都由 nameserver 解析
   nameserver:
     - 127.0.0.1:5591
 ```
 
-## FAQ
-
-> Q: 为什么模块无法屏蔽全部广告?
-> A: 模块通过转发 53 端口的 DNS 请求来实现广告屏蔽，因此无法屏蔽通过 HTTPS 传输的广告，以及与正常内容同域名的广告，如 知乎，Youtube 等，好在大部分广告还是优先使用 53 端口的 DNS 请求。
-
-
 ## 结尾的话
 
-> 恭喜你阅读完了本 Wiki，如果有什么好的建议，可加入Telegram群来讨论，另外本模块是 [秋风广告规则](https://github.com/TG-Twilight/AWAvenue-Ads-Rule) 官方模块，秋风规则是轻量、精准、高效的广告规则，也请有能力的朋友多多贡献
+> 恭喜你阅读完了本 Wiki，如果有什么好的建议，可加入[Telegram群](https://t.me/+mdZL11mJjxhkYjdl)来讨论，另外本模块是 [秋风广告规则](https://github.com/TG-Twilight/AWAvenue-Ads-Rule) 官方模块，秋风规则是轻量、精准、高效的广告规则，也请有能力的朋友多多贡献

@@ -9,20 +9,20 @@
 
 ### 1. 安装
 
-本模块仅适用于已经 root 的安卓设备，支持 Magisk/KernelSU/Apatch 等 root 方案  
+本模块仅适用于已经 root 的安卓设备，支持 Magisk/KernelSU 等 root 方案  
 在 Release 页面下载 zip 文件，提供了 arm64 和 armv7 两个版本，一般推荐使用 arm64 版  
-在 root 管理器中安装模块，使用前需在设置里关闭 `私人/专用dns`  
+在 root 管理器中安装模块，重启即可生效，注意要在设置里关闭 `私人/专用dns`  
 
 ### 2. 配置
 
 AdGuradHome 后台地址为 `http://127.0.0.1:3000`，可以在 root 管理器中通过`打开`按钮打开 AdGuradHome，也可通过浏览器直接访问，默认账号密码都是 `root`  
-在 AdGuradHome 后台可以查看DNS查询统计信息、修改各种DNS配置、查看日志等功能  
-如果你看腻了原来的网页端，也可以使用 [AdGuard Home Manager](https://github.com/JGeek00/adguard-home-manager) 进行后台管理，UI更讨喜  
+在 AdGuradHome 后台有查看DNS查询统计信息、修改各种DNS配置、查看日志等功能  
+如果你想使用app来管理，也可以使用 [AdGuard Home Manager](https://github.com/JGeek00/adguard-home-manager)  
 
 模块的目录有两个，`/data/adb/agh` 含有 AdGuradHome 二进制文件、工具脚本和配置文件，`/data/adb/modules/AdGuradHome` 里面有一些数据文件和启动脚本  
 
-模块的配置文件有两个，`/data/adb/agh/bin/AdGuardHome.yaml` 是 AdGuradHome 的配置文件，`/data/adb/agh/script/config.sh` 是模块的配置文件，其中包含了模块的一些设置，如 DNS 地址、模块开关等  
-在更新模块时，用户可使用音量键自行选择是否保留原来的配置文件，即使你选择不保留，也会自动备份原来的配置文件到 `/data/adb/agh/backup` 目录下
+模块的配置文件有两个，`/data/adb/agh/bin/AdGuardHome.yaml` 是 AdGuradHome 的配置文件，`/data/adb/agh/script/config.sh` 是模块的配置文件，具体见文件内注释  
+在更新模块时，用户自行选择是否保留原来的配置文件，即使你选择不保留，也会自动备份原来的配置文件到 `/data/adb/agh/backup` 目录下  
 
 ### 3. 模块开关
 

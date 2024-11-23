@@ -1,4 +1,4 @@
-# AdGuradHome For Magisk Wiki
+# AdGuardHome For Magisk Wiki
 
 ## 简易教程
 
@@ -15,34 +15,34 @@
 
 ### 2. 配置
 
-AdGuradHome 后台地址为 `http://127.0.0.1:3000`，可以在 root 管理器中通过`打开`按钮打开 AdGuradHome，也可通过浏览器直接访问，默认账号密码都是 `root`  
-在 AdGuradHome 后台有查看DNS查询统计信息、修改各种DNS配置、查看日志等功能  
+AdGuardHome 后台地址为 `http://127.0.0.1:3000`，可以在 root 管理器中通过`打开`按钮打开 AdGuardHome，也可通过浏览器直接访问，默认账号密码都是 `root`  
+在 AdGuardHome 后台有查看DNS查询统计信息、修改各种DNS配置、查看日志等功能  
 如果你想使用app来管理，也可以使用 [AdGuard Home Manager](https://github.com/JGeek00/adguard-home-manager)  
 
-模块的目录有两个，`/data/adb/agh` 含有 AdGuradHome 二进制文件、工具脚本和配置文件，`/data/adb/modules/AdGuradHome` 里面有一些数据文件和启动脚本  
+模块的目录有两个，`/data/adb/agh` 含有 AdGuardHome 二进制文件、工具脚本和配置文件，`/data/adb/modules/AdGuardHome` 里面有一些数据文件和启动脚本  
 
-模块的配置文件有两个，`/data/adb/agh/bin/AdGuardHome.yaml` 是 AdGuradHome 的配置文件，`/data/adb/agh/script/config.sh` 是模块的配置文件，具体见文件内注释  
+模块的配置文件有两个，`/data/adb/agh/bin/AdGuardHome.yaml` 是 AdGuardHome 的配置文件，`/data/adb/agh/script/config.sh` 是模块的配置文件，具体见文件内注释  
 在更新模块时，用户自行选择是否保留原来的配置文件，即使你选择不保留，也会自动备份原来的配置文件到 `/data/adb/agh/backup` 目录下  
 
 ### 3. 模块控制
 
 模块的状态会实时显示在`module.prop`文件中，在root管理器中可以看到模块的状态信息（如果没刷新请手动刷新）  
-模块实时监测`/data/adb/modules/AdGuradHome`目录下的`disable`文件，如果存在则禁用模块，不存在则启用模块  
-模块还会监测`/data/adb/modules/AdGuradHome`目录下的`disable_iptable`文件，如果存在则禁用模块的 iptables DNS 请求 转发规则，不存在则启用  
+模块实时监测`/data/adb/modules/AdGuardHome`目录下的`disable`文件，如果存在则禁用模块，不存在则启用模块  
+模块还会监测`/data/adb/modules/AdGuardHome`目录下的`disable_iptable`文件，如果存在则禁用模块的 iptables DNS 请求 转发规则，不存在则启用  
 
 如果你想用其他方法来启停，你可以在文件管理器中手动创建和删除文件，也可以使用shell命令
 
 ```shell
-touch /data/adb/modules/AdGuradHome/disable
+touch /data/adb/modules/AdGuardHome/disable
 ```
 
 ```shell
-rm /data/adb/modules/AdGuradHome/disable
+rm /data/adb/modules/AdGuardHome/disable
 ```
 
 disable_iptable 同理
 
-实际上本模块可以分为两部分，一部分是 AdGuradHome 本身，它在本地搭建了一个可自定义拦截功能的 DNS 服务器，另一部分是 iptables 转发规则，它负责将本机所有53端口出口流量重定向到 AdGuradHome
+实际上本模块可以分为两部分，一部分是 AdGuardHome 本身，它在本地搭建了一个可自定义拦截功能的 DNS 服务器，另一部分是 iptables 转发规则，它负责将本机所有53端口出口流量重定向到 AdGuardHome
 
 ### 4. 与代理软件共存
 
@@ -54,7 +54,7 @@ disable_iptable 同理
 
 而要使用代理模块，建议将模块的 iptables 转发规则禁用，如果你不禁用也能正常使用，那就不需要下一步了  
 
-禁用后模块仅运行 AdGuradHome 本身，接着我们将代理模块配置中的上游 DNS 服务器改为 `127.0.0.1:5591` 即可让代理软件的所有 DNS 查询都经过 AdGuradHome 进行广告屏蔽
+禁用后模块仅运行 AdGuardHome 本身，接着我们将代理模块配置中的上游 DNS 服务器改为 `127.0.0.1:5591` 即可让代理软件的所有 DNS 查询都经过 AdGuardHome 进行广告屏蔽
 以下给出了 Mihomo 的配置示例：
 
 ```yaml

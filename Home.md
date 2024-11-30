@@ -16,6 +16,7 @@
 ### 2. 配置
 
 AdGuardHome 后台地址为 `http://127.0.0.1:3000`，可以在 root 管理器中通过`打开`按钮打开 AdGuardHome，也可通过浏览器直接访问，默认账号密码都是 `root`  
+不过值得注意的是在KernelSU的WebUI打开的后台可能有些需要弹窗确认的功能无法使用  
 在 AdGuardHome 后台有查看DNS查询统计信息、修改各种DNS配置、查看日志等功能  
 如果你想使用app来管理，也可以使用 [AdGuard Home Manager](https://github.com/JGeek00/adguard-home-manager)  
 
@@ -28,7 +29,6 @@ AdGuardHome 后台地址为 `http://127.0.0.1:3000`，可以在 root 管理器�
 
 模块的状态会实时显示在`module.prop`文件中，在root管理器中可以看到模块的状态信息（如果没刷新请手动刷新）  
 模块实时监测`/data/adb/modules/AdGuardHome`目录下的`disable`文件，如果存在则禁用模块，不存在则启用模块  
-模块还会监测`/data/adb/modules/AdGuardHome`目录下的`disable_iptable`文件，如果存在则禁用模块的 iptables DNS 请求 转发规则，不存在则启用  
 
 如果你想用其他方法来启停，你可以在文件管理器中手动创建和删除文件，也可以使用shell命令
 
@@ -39,8 +39,6 @@ touch /data/adb/modules/AdGuardHome/disable
 ```shell
 rm /data/adb/modules/AdGuardHome/disable
 ```
-
-disable_iptable 同理
 
 实际上本模块可以分为两部分，一部分是 AdGuardHome 本身，它在本地搭建了一个可自定义拦截功能的 DNS 服务器，另一部分是 iptables 转发规则，它负责将本机所有53端口出口流量重定向到 AdGuardHome
 
